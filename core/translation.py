@@ -20,6 +20,10 @@ import core.utils
 translation: gettext.GNUTranslations | None = None
 current_language = None
 
+# Languages whose translation is not complete yet.
+# Untranslated texts fall back to the English original.
+PARTIAL_LANGUAGES = {"nb"}
+
 root_path = Path(__file__).parent.parent / "translations"
 codes_path = root_path / "codes.json"
 
@@ -61,6 +65,7 @@ def get(msgid, default):
             msgid.startswith(("code_bits."))
             or "output_prediction_choices" in msgid
             or ".disallowed." in msgid
+            or current_language in PARTIAL_LANGUAGES
         )
         return default
 

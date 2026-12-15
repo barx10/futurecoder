@@ -96,6 +96,12 @@ const languages = [
     }
   },
   {
+    code: 'nb',
+    name: 'Norsk bokmål',
+    url: 'https://nb.futurecoder.io/',
+    visible: false,
+  },
+  {
     code: 'zh',
     name: '中文',
     url: 'https://zh.futurecoder.io/',
